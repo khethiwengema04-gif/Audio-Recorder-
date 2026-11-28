@@ -9,16 +9,21 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import RecordingControls from '@/components/RecordingControls';
-import AudioPlayer from '@/components/AudioPlayer';
+import VoiceNoteCard from '@/components/VoiceCard';
+
 import { VoiceNote } from '@/types/VoiceNote';
+
 import {
   getVoiceNotes,
   saveVoiceNotes,
+  renameVoiceNote,
+  deleteVoiceNote,
 } from '@/storage/AudioStorage';
 
 export default function HomeScreen() {
   const [recordings, setRecordings] = useState<VoiceNote[]>([]);
 
+  // Load saved recordings
   useEffect(() => {
     const loadRecordings = async () => {
       const savedRecordings = await getVoiceNotes();
@@ -28,6 +33,7 @@ export default function HomeScreen() {
     loadRecordings();
   }, []);
 
+  // Save a new recording
   const handleRecordingSaved = async (
     uri: string,
     duration: number
@@ -35,26 +41,31 @@ export default function HomeScreen() {
     const newRecording: VoiceNote = {
       id: Date.now().toString(),
       name: `Voice Note ${recordings.length + 1}`,
-      uri: uri,
-      duration: duration,
+      uri,
+      duration,
       createdAt: new Date().toISOString(),
     };
 
     const updatedRecordings = [newRecording, ...recordings];
 
     setRecordings(updatedRecordings);
-
     await saveVoiceNotes(updatedRecordings);
   };
 
-  const formatDuration = (milliseconds: number) => {
-    const totalSeconds = Math.floor(milliseconds / 1000);
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
+  // Rename an existing recording
+  const handleRename = async (id: string, newName: string) => {
+    const updatedRecordings = await renameVoiceNote(id, newName);
+    setRecordings(updatedRecordings);
+  };
 
-    return `${minutes.toString().padStart(2, '0')}:${seconds
-      .toString()
-      .padStart(2, '0')}`;
+  // Delete a recording
+  const handleDelete = async (id: string) => {
+    try {
+      const updatedRecordings = await deleteVoiceNote(id);
+      setRecordings(updatedRecordings);
+    } catch (error) {
+      console.log('Delete error:', error);
+    }
   };
 
   return (
@@ -96,45 +107,23 @@ export default function HomeScreen() {
           {recordings.length === 0 ? (
             <View style={styles.emptyContainer}>
               <Text style={styles.emptyIcon}>♫</Text>
+
               <Text style={styles.emptyTitle}>
                 No recordings yet
               </Text>
+
               <Text style={styles.emptyText}>
                 Your saved voice notes will appear here.
               </Text>
             </View>
           ) : (
             recordings.map((recording) => (
-              <View
+              <VoiceNoteCard
                 key={recording.id}
-                style={styles.recordingCard}
-              >
-                <View style={styles.recordingHeader}>
-                  <View style={styles.audioIcon}>
-                    <Text style={styles.audioIconText}>
-                      ♫
-                    </Text>
-                  </View>
-
-                  <View style={styles.recordingInfo}>
-                    <Text style={styles.recordingName}>
-                      {recording.name}
-                    </Text>
-
-                    <Text style={styles.recordingDate}>
-                      {new Date(
-                        recording.createdAt
-                      ).toLocaleDateString()}
-                    </Text>
-                  </View>
-
-                  <Text style={styles.duration}>
-                    {formatDuration(recording.duration)}
-                  </Text>
-                </View>
-
-                <AudioPlayer uri={recording.uri} />
-              </View>
+                recording={recording}
+                onRename={handleRename}
+                onDelete={handleDelete}
+              />
             ))
           )}
         </View>
@@ -223,46 +212,5 @@ const styles = StyleSheet.create({
     color: '#777777',
     marginTop: 6,
     textAlign: 'center',
-  },
-  recordingCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 15,
-    marginBottom: 12,
-  },
-  recordingHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  audioIcon: {
-    width: 45,
-    height: 45,
-    borderRadius: 14,
-    backgroundColor: '#E3EDE0',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  audioIconText: {
-    fontSize: 23,
-    color: '#183D35',
-  },
-  recordingInfo: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  recordingName: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#252B28',
-  },
-  recordingDate: {
-    fontSize: 12,
-    color: '#858B85',
-    marginTop: 5,
-  },
-  duration: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#647B68',
   },
 });
