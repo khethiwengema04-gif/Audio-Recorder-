@@ -43,3 +43,14 @@ export const renameVoiceNote = async (
     return updatedRecordings;
 };
 
+export const deleteVoiceNote = async (id: string): Promise<VoiceNote[]> => {
+    const recordings = await getVoiceNotes();
+
+    const updatedRecordings = recordings.filter(
+        (recording) => recording.id !== id
+    );
+
+    await saveVoiceNotes(updatedRecordings);
+
+    return updatedRecordings;
+};
