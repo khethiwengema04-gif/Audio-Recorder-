@@ -171,3 +171,126 @@ export default function VoiceNoteCard({
     );
 }
 
+const styles = StyleSheet.create({
+    card: {
+        backgroundColor: '#FFFFFF',
+        borderRadius: 16,
+        padding: 15,
+        marginBottom: 12,
+    },
+    recordingHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    audioIcon: {
+        width: 45,
+        height: 45,
+        borderRadius: 14,
+        backgroundColor: '#E3EDE0',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    audioIconText: {
+        fontSize: 23,
+        color: '#183D35',
+    },
+    recordingInfo: {
+        flex: 1,
+        marginLeft: 12,
+    },
+    recordingName: {
+        fontSize: 15,
+        fontWeight: '600',
+        color: '#252B28',
+    },
+    recordingDate: {
+        fontSize: 12,
+        color: '#858B85',
+        marginTop: 5,
+    },
+    duration: {
+        fontSize: 13,
+        fontWeight: '600',
+        color: '#647B68',
+    },
+    actions: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        gap: 10,
+        marginTop: 15,
+    },
+    renameButton: {
+        paddingVertical: 8,
+        paddingHorizontal: 16,
+        borderRadius: 8,
+        backgroundColor: '#E3EDE0',
+    },
+    renameText: {
+        color: '#183D35',
+        fontWeight: '600',
+        fontSize: 13,
+    },
+    deleteButton: {
+        paddingVertical: 8,
+        paddingHorizontal: 16,
+        borderRadius: 8,
+        backgroundColor: '#F8E8E5',
+    },
+    deleteText: {
+        color: '#A34D43',
+        fontWeight: '600',
+        fontSize: 13,
+    },
+    modalBackground: {
+        flex: 1,
+        backgroundColor: 'rgba(0,0,0,0.45)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20,
+    },
+    modalContainer: {
+        backgroundColor: '#F7F5EF',
+        width: '100%',
+        borderRadius: 18,
+        padding: 22,
+    },
+    modalTitle: {
+        fontSize: 20,
+        fontWeight: 'bold',
+        color: '#183D35',
+        marginBottom: 18,
+    },
+    input: {
+        backgroundColor: '#FFFFFF',
+        borderWidth: 1,
+        borderColor: '#B7CDB5',
+        borderRadius: 10,
+        padding: 13,
+        color: '#252B28',
+        fontSize: 15,
+    },
+    modalButtons: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        gap: 10,
+        marginTop: 20,
+    },
+    cancelButton: {
+        paddingVertical: 10,
+        paddingHorizontal: 16,
+    },
+    cancelText: {
+        color: '#647B68',
+        fontWeight: '600',
+    },
+    saveButton: {
+        backgroundColor: '#183D35',
+        paddingVertical: 10,
+        paddingHorizontal: 22,
+        borderRadius: 8,
+    },
+    saveText: {
+        color: '#E8D9B8',
+        fontWeight: '600',
+    },
+});
