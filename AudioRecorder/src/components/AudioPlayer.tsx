@@ -86,3 +86,47 @@ export default function AudioPlayer({ uri }: AudioPlayerProps) {
     );
 }
 
+const styles = StyleSheet.create({
+    container: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: 12,
+        gap: 12,
+    },
+    playButton: {
+        width: 38,
+        height: 38,
+        borderRadius: 19,
+        backgroundColor: '#183D35',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    playIcon: {
+        color: '#E8D9B8',
+        fontSize: 16,
+        fontWeight: 'bold',
+    },
+    progressContainer: {
+        flex: 1,
+    },
+    progressBackground: {
+        height: 5,
+        backgroundColor: '#E3EDE0',
+        borderRadius: 5,
+        overflow: 'hidden',
+    },
+    progressFill: {
+        height: 5,
+        backgroundColor: '#647B68',
+        borderRadius: 5,
+    },
+    timeContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        marginTop: 5,
+    },
+    timeText: {
+        fontSize: 11,
+        color: '#647B68',
+    },
+});
