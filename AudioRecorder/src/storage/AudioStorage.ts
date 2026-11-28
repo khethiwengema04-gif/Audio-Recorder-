@@ -24,3 +24,22 @@ export const saveVoiceNotes = async (recordings: VoiceNote[]): Promise<void> => 
         throw error;
     }
 };
+
+// Rename a recording
+export const renameVoiceNote = async (
+    id: string,
+    newName: string
+): Promise<VoiceNote[]> => {
+    const recordings = await getVoiceNotes();
+
+    const updatedRecordings = recordings.map((recording) =>
+        recording.id === id
+            ? { ...recording, name: newName }
+            : recording
+    );
+
+    await saveVoiceNotes(updatedRecordings);
+
+    return updatedRecordings;
+};
+
