@@ -1,4 +1,6 @@
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { File } from 'expo-file-system';
 import { VoiceNote } from '../types/VoiceNote';
 
 const AUDIO_KEY = 'audio_recordings';
@@ -16,7 +18,9 @@ export const getVoiceNotes = async (): Promise<VoiceNote[]> => {
 };
 
 // Save recordings
-export const saveVoiceNotes = async (recordings: VoiceNote[]): Promise<void> => {
+export const saveVoiceNotes = async (
+    recordings: VoiceNote[]
+): Promise<void> => {
     try {
         await AsyncStorage.setItem(AUDIO_KEY, JSON.stringify(recordings));
     } catch (error) {
@@ -43,8 +47,23 @@ export const renameVoiceNote = async (
     return updatedRecordings;
 };
 
-export const deleteVoiceNote = async (id: string): Promise<VoiceNote[]> => {
+// Delete a recording and its audio file
+export const deleteVoiceNote = async (
+    id: string
+): Promise<VoiceNote[]> => {
     const recordings = await getVoiceNotes();
+
+    const recordingToDelete = recordings.find(
+        (recording) => recording.id === id
+    );
+
+    if (recordingToDelete) {
+        const audioFile = new File(recordingToDelete.uri);
+
+        if (audioFile.exists) {
+            audioFile.delete();
+        }
+    }
 
     const updatedRecordings = recordings.filter(
         (recording) => recording.id !== id
