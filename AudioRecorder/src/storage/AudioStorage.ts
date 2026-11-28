@@ -14,3 +14,13 @@ export const getVoiceNotes = async (): Promise<VoiceNote[]> => {
         return [];
     }
 };
+
+// Save recordings
+export const saveVoiceNotes = async (recordings: VoiceNote[]): Promise<void> => {
+    try {
+        await AsyncStorage.setItem(AUDIO_KEY, JSON.stringify(recordings));
+    } catch (error) {
+        console.log('Error saving recordings:', error);
+        throw error;
+    }
+};
