@@ -33,7 +33,12 @@
           "imageWidth": 76
         }
       ],
-      "expo-audio"
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow AudioRecorder to access your microphone so you can record voice notes."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
