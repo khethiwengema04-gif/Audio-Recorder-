@@ -67,3 +67,58 @@ export default function RecordingControls({
             Alert.alert('Error', 'Could not start recording.');
         }
     };
+
+    const stopRecording = async () => {
+        try {
+            const duration = recorder.getStatus().durationMillis;
+
+            await recorder.stop();
+
+            const uri = recorder.uri;
+
+            if (uri) {
+                onRecordingSaved(uri, duration);
+                Alert.alert('Saved', 'Your recording has been saved!');
+            }
+
+        } catch (error) {
+            console.log('Stopping error:', error);
+            Alert.alert('Error', 'Could not save your recording.');
+        }
+    };
+
+    return (
+        <View style={styles.container}>
+            <Text style={styles.heading}>
+                {recorderState.isRecording
+                    ? 'Recording in progress'
+                    : 'Ready to record?'}
+            </Text>
+
+            <Text style={styles.timer}>
+                {formatTime(recorderState.durationMillis)}
+            </Text>
+
+            <TouchableOpacity
+                style={[
+                    styles.recordButton,
+                    recorderState.isRecording && styles.stopButton,
+                ]}
+                onPress={
+                    recorderState.isRecording
+                        ? stopRecording
+                        : startRecording
+                }
+            >
+                <View style={styles.innerCircle} />
+            </TouchableOpacity>
+
+            <Text style={styles.instruction}>
+                {recorderState.isRecording
+                    ? 'Tap to stop recording'
+                    : 'Tap the button to start recording'}
+            </Text>
+        </View>
+    );
+}
+
