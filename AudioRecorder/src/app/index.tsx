@@ -141,3 +141,124 @@ export default function HomeScreen() {
   );
 }
 
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F7F5EF',
+  },
+  header: {
+    backgroundColor: '#183D35',
+    paddingHorizontal: 25,
+    paddingTop: 25,
+    paddingBottom: 35,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+  },
+  appName: {
+    fontSize: 27,
+    fontWeight: 'bold',
+    color: '#E8D9B8',
+  },
+  tagline: {
+    fontSize: 14,
+    color: '#B7CDB5',
+    marginTop: 5,
+  },
+  welcomeSection: {
+    paddingHorizontal: 25,
+    paddingTop: 30,
+    paddingBottom: 25,
+  },
+  welcomeTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#183D35',
+  },
+  welcomeText: {
+    fontSize: 14,
+    color: '#626A64',
+    lineHeight: 22,
+    marginTop: 8,
+  },
+  recordingsSection: {
+    paddingHorizontal: 20,
+    paddingTop: 30,
+    paddingBottom: 30,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 18,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#183D35',
+  },
+  recordingCount: {
+    fontSize: 13,
+    color: '#647B68',
+  },
+  emptyContainer: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 30,
+    alignItems: 'center',
+  },
+  emptyIcon: {
+    fontSize: 35,
+    color: '#8DA98C',
+    marginBottom: 10,
+  },
+  emptyTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#183D35',
+  },
+  emptyText: {
+    fontSize: 13,
+    color: '#777777',
+    marginTop: 6,
+    textAlign: 'center',
+  },
+  recordingCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 15,
+    marginBottom: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  audioIcon: {
+    width: 45,
+    height: 45,
+    borderRadius: 14,
+    backgroundColor: '#E3EDE0',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  audioIconText: {
+    fontSize: 23,
+    color: '#183D35',
+  },
+  recordingInfo: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  recordingName: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#252B28',
+  },
+  recordingDate: {
+    fontSize: 12,
+    color: '#858B85',
+    marginTop: 5,
+  },
+  duration: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#647B68',
+  },
+});
