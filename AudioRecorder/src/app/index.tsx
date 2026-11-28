@@ -9,6 +9,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import RecordingControls from '@/components/RecordingControls';
+import AudioPlayer from '@/components/AudioPlayer';
 import { VoiceNote } from '@/types/VoiceNote';
 import {
   getVoiceNotes,
@@ -18,7 +19,6 @@ import {
 export default function HomeScreen() {
   const [recordings, setRecordings] = useState<VoiceNote[]>([]);
 
-  // Load saved recordings when the screen opens
   useEffect(() => {
     const loadRecordings = async () => {
       const savedRecordings = await getVoiceNotes();
@@ -28,7 +28,6 @@ export default function HomeScreen() {
     loadRecordings();
   }, []);
 
-  // Add a new recording to the saved list
   const handleRecordingSaved = async (
     uri: string,
     duration: number
@@ -48,7 +47,6 @@ export default function HomeScreen() {
     await saveVoiceNotes(updatedRecordings);
   };
 
-  // Format recording duration
   const formatDuration = (milliseconds: number) => {
     const totalSeconds = Math.floor(milliseconds / 1000);
     const minutes = Math.floor(totalSeconds / 60);
@@ -111,27 +109,31 @@ export default function HomeScreen() {
                 key={recording.id}
                 style={styles.recordingCard}
               >
-                <View style={styles.audioIcon}>
-                  <Text style={styles.audioIconText}>
-                    ♫
+                <View style={styles.recordingHeader}>
+                  <View style={styles.audioIcon}>
+                    <Text style={styles.audioIconText}>
+                      ♫
+                    </Text>
+                  </View>
+
+                  <View style={styles.recordingInfo}>
+                    <Text style={styles.recordingName}>
+                      {recording.name}
+                    </Text>
+
+                    <Text style={styles.recordingDate}>
+                      {new Date(
+                        recording.createdAt
+                      ).toLocaleDateString()}
+                    </Text>
+                  </View>
+
+                  <Text style={styles.duration}>
+                    {formatDuration(recording.duration)}
                   </Text>
                 </View>
 
-                <View style={styles.recordingInfo}>
-                  <Text style={styles.recordingName}>
-                    {recording.name}
-                  </Text>
-
-                  <Text style={styles.recordingDate}>
-                    {new Date(
-                      recording.createdAt
-                    ).toLocaleDateString()}
-                  </Text>
-                </View>
-
-                <Text style={styles.duration}>
-                  {formatDuration(recording.duration)}
-                </Text>
+                <AudioPlayer uri={recording.uri} />
               </View>
             ))
           )}
@@ -227,6 +229,8 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 15,
     marginBottom: 12,
+  },
+  recordingHeader: {
     flexDirection: 'row',
     alignItems: 'center',
   },
