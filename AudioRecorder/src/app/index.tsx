@@ -1,98 +1,143 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import RecordingControls from '@/components/RecordingControls';
+import { VoiceNote } from '@/types/VoiceNote';
+import {
+  getVoiceNotes,
+  saveVoiceNotes,
+} from '@/storage/AudioStorage';
 
 export default function HomeScreen() {
+  const [recordings, setRecordings] = useState<VoiceNote[]>([]);
+
+  // Load saved recordings when the screen opens
+  useEffect(() => {
+    const loadRecordings = async () => {
+      const savedRecordings = await getVoiceNotes();
+      setRecordings(savedRecordings);
+    };
+
+    loadRecordings();
+  }, []);
+
+  // Add a new recording to the saved list
+  const handleRecordingSaved = async (
+    uri: string,
+    duration: number
+  ) => {
+    const newRecording: VoiceNote = {
+      id: Date.now().toString(),
+      name: `Voice Note ${recordings.length + 1}`,
+      uri: uri,
+      duration: duration,
+      createdAt: new Date().toISOString(),
+    };
+
+    const updatedRecordings = [newRecording, ...recordings];
+
+    setRecordings(updatedRecordings);
+
+    await saveVoiceNotes(updatedRecordings);
+  };
+
+  // Format recording duration
+  const formatDuration = (milliseconds: number) => {
+    const totalSeconds = Math.floor(milliseconds / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+
+    return `${minutes.toString().padStart(2, '0')}:${seconds
+      .toString()
+      .padStart(2, '0')}`;
+  };
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View style={styles.header}>
+          <Text style={styles.appName}>AudioRecorder</Text>
+          <Text style={styles.tagline}>
+            Your voice, your moments.
+          </Text>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <View style={styles.welcomeSection}>
+          <Text style={styles.welcomeTitle}>
+            Capture your thoughts
+          </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+          <Text style={styles.welcomeText}>
+            Record your ideas, memories and important moments
+            whenever inspiration strikes.
+          </Text>
+        </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <RecordingControls
+          onRecordingSaved={handleRecordingSaved}
+        />
+
+        <View style={styles.recordingsSection}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>
+              My Recordings
+            </Text>
+
+            <Text style={styles.recordingCount}>
+              {recordings.length} saved
+            </Text>
+          </View>
+
+          {recordings.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyIcon}>♫</Text>
+              <Text style={styles.emptyTitle}>
+                No recordings yet
+              </Text>
+              <Text style={styles.emptyText}>
+                Your saved voice notes will appear here.
+              </Text>
+            </View>
+          ) : (
+            recordings.map((recording) => (
+              <View
+                key={recording.id}
+                style={styles.recordingCard}
+              >
+                <View style={styles.audioIcon}>
+                  <Text style={styles.audioIconText}>
+                    ♫
+                  </Text>
+                </View>
+
+                <View style={styles.recordingInfo}>
+                  <Text style={styles.recordingName}>
+                    {recording.name}
+                  </Text>
+
+                  <Text style={styles.recordingDate}>
+                    {new Date(
+                      recording.createdAt
+                    ).toLocaleDateString()}
+                  </Text>
+                </View>
+
+                <Text style={styles.duration}>
+                  {formatDuration(recording.duration)}
+                </Text>
+              </View>
+            ))
+          )}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
