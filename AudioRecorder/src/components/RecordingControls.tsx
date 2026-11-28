@@ -122,3 +122,47 @@ export default function RecordingControls({
     );
 }
 
+const styles = StyleSheet.create({
+    container: {
+        alignItems: 'center',
+        padding: 25,
+        backgroundColor: '#F7F5EF',
+        borderRadius: 20,
+    },
+    heading: {
+        fontSize: 20,
+        fontWeight: '600',
+        color: '#183D35',
+        marginBottom: 15,
+    },
+    timer: {
+        fontSize: 36,
+        fontWeight: 'bold',
+        color: '#252B28',
+        marginBottom: 25,
+    },
+    recordButton: {
+        width: 90,
+        height: 90,
+        borderRadius: 45,
+        backgroundColor: '#183D35',
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: 6,
+        borderColor: '#B7CDB5',
+    },
+    stopButton: {
+        backgroundColor: '#A34D43',
+    },
+    innerCircle: {
+        width: 30,
+        height: 30,
+        borderRadius: 15,
+        backgroundColor: '#E8D9B8',
+    },
+    instruction: {
+        marginTop: 18,
+        fontSize: 14,
+        color: '#555D57',
+    },
+});
