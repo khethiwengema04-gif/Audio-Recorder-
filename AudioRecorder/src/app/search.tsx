@@ -29,3 +29,49 @@ export default function SearchScreen() {
     const filteredRecordings = recordings.filter((recording) =>
         recording.name.toLowerCase().includes(searchText.toLowerCase())
     );
+
+    return (
+        <SafeAreaView style={styles.container}>
+            <View style={styles.header}>
+                <Text style={styles.title}>Search recordings</Text>
+                <Text style={styles.subtitle}>
+                    Find your saved voice notes.
+                </Text>
+            </View>
+
+            <TextInput
+                style={styles.searchInput}
+                placeholder="Search by recording name..."
+                placeholderTextColor="#858B85"
+                value={searchText}
+                onChangeText={setSearchText}
+            />
+
+            <ScrollView style={styles.results}>
+                {filteredRecordings.length === 0 ? (
+                    <Text style={styles.emptyText}>
+                        {searchText
+                            ? 'No matching recordings found.'
+                            : 'No recordings available yet.'}
+                    </Text>
+                ) : (
+                    filteredRecordings.map((recording) => (
+                        <View key={recording.id} style={styles.card}>
+                            <Text style={styles.recordingName}>
+                                {recording.name}
+                            </Text>
+
+                            <Text style={styles.date}>
+                                {new Date(
+                                    recording.createdAt
+                                ).toLocaleString()}
+                            </Text>
+
+                            <AudioPlayer uri={recording.uri} />
+                        </View>
+                    ))
+                )}
+            </ScrollView>
+        </SafeAreaView>
+    );
+}
