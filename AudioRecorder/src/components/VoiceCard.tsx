@@ -99,7 +99,6 @@ export default function VoiceNoteCard({
             .padStart(2, '0')}`;
     };
 
-
     const handleDelete = () => {
         setDeleteVisible(true);
     };
@@ -160,6 +159,42 @@ export default function VoiceNoteCard({
                 onCancel={() => setRenameVisible(false)}
                 onSave={handleRename}
             />
+
+            {/* Delete confirmation popup */}
+            <Modal
+                visible={deleteVisible}
+                transparent
+                animationType="fade"
+                onRequestClose={() => setDeleteVisible(false)}
+            >
+                <View style={styles.modalBackground}>
+                    <View style={styles.modalContainer}>
+                        <Text style={styles.modalTitle}>
+                            Delete recording?
+                        </Text>
+
+                        <Text style={styles.recordingDate}>
+                            Are you sure you want to delete "{recording.name}"?
+                        </Text>
+
+                        <View style={styles.modalButtons}>
+                            <TouchableOpacity
+                                style={styles.cancelButton}
+                                onPress={() => setDeleteVisible(false)}
+                            >
+                                <Text style={styles.cancelText}>Cancel</Text>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity
+                                style={styles.deleteButton}
+                                onPress={confirmDelete}
+                            >
+                                <Text style={styles.deleteText}>Delete</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+            </Modal>
         </View>
     );
 }
