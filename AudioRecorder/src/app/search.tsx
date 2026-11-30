@@ -95,5 +95,38 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: '#647B68',
         marginTop: 6,
-    }
+    },
+    searchInput: {
+        backgroundColor: '#FFFFFF',
+        marginHorizontal: 20,
+        padding: 15,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#B7CDB5',
+        color: '#252B28',
+    },
+    results: {
+        padding: 20,
+    },
+    card: {
+        backgroundColor: '#FFFFFF',
+        borderRadius: 15,
+        padding: 15,
+        marginBottom: 12,
+    },
+    recordingName: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#183D35',
+    },
+    date: {
+        fontSize: 12,
+        color: '#858B85',
+        marginTop: 5,
+    },
+    emptyText: {
+        textAlign: 'center',
+        color: '#647B68',
+        marginTop: 35,
+    },
 });
