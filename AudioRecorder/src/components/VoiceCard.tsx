@@ -87,6 +87,7 @@ export default function VoiceNoteCard({
     onDelete,
 }: VoiceNoteCardProps) {
     const [renameVisible, setRenameVisible] = useState(false);
+    const [deleteVisible, setDeleteVisible] = useState(false);
 
     const formatDuration = (milliseconds: number) => {
         const totalSeconds = Math.floor(milliseconds / 1000);
@@ -98,22 +99,14 @@ export default function VoiceNoteCard({
             .padStart(2, '0')}`;
     };
 
+
     const handleDelete = () => {
-        Alert.alert(
-            'Delete recording',
-            `Are you sure you want to delete "${recording.name}"?`,
-            [
-                {
-                    text: 'Cancel',
-                    style: 'cancel',
-                },
-                {
-                    text: 'Delete',
-                    style: 'destructive',
-                    onPress: () => onDelete(recording.id),
-                },
-            ]
-        );
+        setDeleteVisible(true);
+    };
+
+    const confirmDelete = () => {
+        onDelete(recording.id);
+        setDeleteVisible(false);
     };
 
     const handleRename = (newName: string) => {
