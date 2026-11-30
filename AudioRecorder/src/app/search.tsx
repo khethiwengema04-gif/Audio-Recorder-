@@ -75,3 +75,25 @@ export default function SearchScreen() {
         </SafeAreaView>
     );
 }
+
+
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#F7F5EF',
+    },
+    header: {
+        padding: 25,
+    },
+    title: {
+        fontSize: 25,
+        fontWeight: 'bold',
+        color: '#183D35',
+    },
+    subtitle: {
+        fontSize: 14,
+        color: '#647B68',
+        marginTop: 6,
+    }
+});
