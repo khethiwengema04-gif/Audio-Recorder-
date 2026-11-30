@@ -51,36 +51,34 @@ export const renameVoiceNote = async (
 export const deleteVoiceNote = async (
     id: string
 ): Promise<VoiceNote[]> => {
+    const recordings = await getVoiceNotes();
+
+    const recordingToDelete = recordings.find(
+        (recording) => recording.id === id
+    );
+
+    if (!recordingToDelete) {
+        return recordings;
+    }
+
+    // Remove the recording from the saved list
+    const updatedRecordings = recordings.filter(
+        (recording) => recording.id !== id
+    );
+
+    // Save the updated list
+    await saveVoiceNotes(updatedRecordings);
+
+    // Delete the actual audio file
     try {
-        const recordings = await getVoiceNotes();
-
-        const recordingToDelete = recordings.find(
-            (recording) => recording.id === id
-        );
-
-        if (!recordingToDelete) {
-            return recordings;
-        }
-
-        // Delete the actual audio file
         const audioFile = new File(recordingToDelete.uri);
 
         if (audioFile.exists) {
-            await audioFile.delete();
+            audioFile.delete();
         }
-
-        // Remove the recording from the saved list
-        const updatedRecordings = recordings.filter(
-            (recording) => recording.id !== id
-        );
-
-        // Update AsyncStorage
-        await saveVoiceNotes(updatedRecordings);
-
-        return updatedRecordings;
-
     } catch (error) {
-        console.log('Error deleting recording:', error);
-        throw error;
+        console.log('Error deleting audio file:', error);
     }
+
+    return updatedRecordings;
 };
