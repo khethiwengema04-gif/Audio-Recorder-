@@ -71,3 +71,54 @@ export default function SettingsScreen() {
         </SafeAreaView>
     );
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#F7F5EF',
+    },
+    header: {
+        padding: 25,
+    },
+    title: {
+        fontSize: 26,
+        fontWeight: 'bold',
+        color: '#183D35',
+    },
+    subtitle: {
+        fontSize: 14,
+        color: '#647B68',
+        marginTop: 6,
+    },
+    section: {
+        paddingHorizontal: 20,
+        marginBottom: 25,
+    },
+    sectionTitle: {
+        fontSize: 17,
+        fontWeight: 'bold',
+        color: '#183D35',
+        marginBottom: 12,
+    },
+    card: {
+        backgroundColor: '#FFFFFF',
+        padding: 18,
+        borderRadius: 14,
+    },
+    itemTitle: {
+        fontSize: 15,
+        fontWeight: '600',
+        color: '#252B28',
+    },
+    description: {
+        fontSize: 13,
+        color: '#647B68',
+        marginTop: 7,
+        lineHeight: 20,
+    },
+    version: {
+        fontSize: 12,
+        color: '#858B85',
+        marginTop: 10,
+    },
+});
